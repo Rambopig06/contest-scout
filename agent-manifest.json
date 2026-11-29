@@ -1,0 +1,80 @@
+{
+  "brand": "Contest Scout Assistant",
+  "networks": [
+    {
+      "name": "contest_scout",
+      "front_man": "contest_scout_assistant",
+      "hocon": "./contest_scout.network.json",
+      "description": "Find Korean student contests you can really enter: cash prizes, AI rules, deadlines and in-person days that clash with your classes.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which open video contests pay a cash first prize and allow AI?",
+        "Add the KPR PR contest to my plan.",
+        "I have classes on Wednesday and Thursday until 2026-12-10. Does anything in my plan clash?",
+        "Can you submit my application to the Ulsan port contest?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "contest_scout",
+    "front_man": "contest_scout_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#c2401f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "contest_scout",
+        "front_man": "contest_scout_assistant",
+        "aliases": [
+          "contest_scout",
+          "contest_scout_assistant"
+        ],
+        "url": "contest_scout"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_state",
+      "search_contests",
+      "get_contest",
+      "find_conflicts",
+      "add_to_plan",
+      "remove_from_plan"
+    ]
+  }
+}

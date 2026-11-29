@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contest Scout — Korean student contests, checked by hand</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◎</span> Contest Scout</div>
+  <p>Korean student contests with the details that decide whether you can actually enter:
+  cash or credits, AI rules, and the in-person days that clash with your classes.</p>
+</header>
+<main>
+  <section class="left">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search: video, KPR, poster…" aria-label="Search contests">
+      <select id="cat" aria-label="Category">
+        <option value="">All categories</option><option value="plan">Plan / proposal</option><option value="video">Video</option>
+        <option value="design">Design</option><option value="code">Code</option><option value="writing">Writing</option>
+      </select>
+      <label><input id="open" type="checkbox" checked> Open only</label>
+      <label><input id="noBan" type="checkbox"> Hide AI-banned</label>
+      <label><input id="online" type="checkbox"> Online only</label>
+      <span id="count"></span>
+    </div>
+    <div id="list" class="grid"></div>
+  </section>
+  <aside class="right">
+    <section class="panel">
+      <h2>My plan</h2>
+      <ul id="plan"></ul>
+      <button id="ics">Download calendar (.ics)</button>
+    </section>
+    <section class="panel">
+      <h2>Clash check</h2>
+      <p class="hint">Days you cannot attend in person (for example, class days):</p>
+      <div class="days">
+        <label><input class="wd" type="checkbox" value="1">Mon</label><label><input class="wd" type="checkbox" value="2">Tue</label>
+        <label><input class="wd" type="checkbox" value="3">Wed</label><label><input class="wd" type="checkbox" value="4">Thu</label>
+        <label><input class="wd" type="checkbox" value="5">Fri</label><label><input class="wd" type="checkbox" value="6">Sat</label>
+        <label><input class="wd" type="checkbox" value="0">Sun</label>
+      </div>
+      <label class="hint">Until <input id="until" type="date"></label>
+      <ul id="conflicts"></ul>
+    </section>
+    <section id="detail" class="panel" hidden></section>
+  </aside>
+</main>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Contest Scout</h2>
+  <p>Tell it what you make, what prize you want and which days you have class. It searches the list, checks clashes and keeps your plan.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<footer>Data checked by hand against each official notice on 2026-11-29 (KST). Always confirm on the official page before you enter.</footer>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
